@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekrutmen Tim Media Mas Handy</title>
+  <meta name="description" content="Formulir pendaftaran resmi Rekrutmen Tim Media Mas Handy.">
+  <meta name="theme-color" content="#172d46">
+  <meta property="og:title" content="Rekrutmen Tim Media Mas Handy">
+  <meta property="og:description" content="Gabung bersama tim media. Isi data dengan benar dan unggah dokumen persyaratan.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172d46'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23ffffff'%3EMH%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --navy: #172d46; --bg: #f4f7fb; --ink: #1d2939; --muted: #667085; --line: #e5eaf0; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+    iframe#appFrame {
+      width: 100%;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background: var(--bg);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      padding: 20px;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-box {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #d7dee7;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .setup-card {
+      max-width: 520px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 35px #152b4510;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .setup-card h1 {
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+    .setup-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .setup-card ol {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .setup-card li { margin-bottom: 6px; }
+    .setup-card code {
+      background: #eef2f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--navy);
+      word-break: break-all;
+    }
+    .fallback-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: 0 8px 24px #152b4518;
+      z-index: 20;
+    }
+    .fallback-bar.show { display: flex; }
+    .fallback-bar a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .fallback-bar button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loadingOverlay" class="overlay">
+    <div class="loader-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>Memuat formulir pendaftaran...</div>
+    </div>
+  </div>
+
+  <div id="setupNotice" class="overlay hidden" style="display:none">
+    <div class="setup-card">
+      <div class="badge">MH</div>
+      <h1>Konfigurasi URL Diperlukan</h1>
+      <p>File <code>index.html</code> ini belum terhubung ke URL Web App Google Apps Script Anda.</p>
+      <ol>
+        <li>Buka file <code>index.html</code> di folder <code>vercel/</code>.</li>
+        <li>Cari baris <code>const GAS_WEB_APP_URL = ...</code>.</li>
+        <li>Ganti <code>GANTI_DENGAN_DEPLOYMENT_ID_ANDA</code> dengan URL <code>/exec</code> Web App Apps Script Anda.</li>
+        <li>Simpan lalu deploy ulang ke Vercel.</li>
+      </ol>
+      <p style="font-size:12px;margin:0">Pastikan juga <code>gas/Code.gs</code> v4 sudah di-deploy sebagai <strong>New version</strong> agar iframe formulir publik diizinkan.</p>
+    </div>
+  </div>
+
+  <iframe id="appFrame" title="Formulir Rekrutmen Tim Media Mas Handy" allow="clipboard-write"></iframe>
+
+  <div id="fallbackBar" class="fallback-bar" role="status">
+    <span>Formulir tidak tampil?</span>
+    <a id="directLink" href="#" target="_blank" rel="noopener">Buka langsung ↗</a>
+    <button id="closeBar" type="button" aria-label="Tutup pemberitahuan">×</button>
+  </div>
+
+  <script>
+    // Ganti URL di bawah dengan URL /exec hasil Deploy Web App Google Apps Script Anda.
+    // Jangan tambahkan ?page=admin di sini — halaman admin tetap dibuka langsung di URL Apps Script asli.
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwsWaHrm4SgcGw5t7Y_Fe8WBCxmRIrFLMJNh2zhFDg/dev";
+
+    const frame = document.getElementById("appFrame");
+    const loader = document.getElementById("loadingOverlay");
+    const setupNotice = document.getElementById("setupNotice");
+    const fallbackBar = document.getElementById("fallbackBar");
+    const directLink = document.getElementById("directLink");
+    const closeBar = document.getElementById("closeBar");
+
+    const isPlaceholder = !GAS_WEB_APP_URL ||
+      GAS_WEB_APP_URL.includes(https://script.google.com/macros/s/AKfycbwsWaHrm4SgcGw5t7Y_Fe8WBCxmRIrFLMJNh2zhFDg/dev) ||
+      !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(GAS_WEB_APP_URL.trim());
+
+    if (isPlaceholder) {
+      loader.style.display = "none";
+      setupNotice.style.display = "grid";
+      setupNotice.classList.remove("hidden");
+    } else {
+      const targetUrl = GAS_WEB_APP_URL.trim().split("?")[0];
+      directLink.href = targetUrl;
+
+      let loaded = false;
+      const timer = setTimeout(() => {
+        if (!loaded) {
+          loader.classList.add("hidden");
+          fallbackBar.classList.add("show");
+        }
+      }, 6500);
+
+      frame.addEventListener("load", () => {
+        loaded = true;
+        clearTimeout(timer);
+        loader.classList.add("hidden");
+        setTimeout(() => { loader.style.display = "none"; }, 280);
+      });
+
+      closeBar.addEventListener("click", () => {
+        fallbackBar.classList.remove("show");
+      });
+
+      frame.src = targetUrl;
+    }
+  </script>
+</body>
+</html>
